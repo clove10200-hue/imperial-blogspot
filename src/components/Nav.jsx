@@ -1,13 +1,30 @@
-export default function Nav({ articles, setArticle }) {
+import Delete from "./Delete"
+export default function Nav({ articles, setArticle, searchQuery, setSearchQuery }) {
+  const filteredArticles = articles.filter(article => 
+    article.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    article.body.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
   return (
     <nav>
-      {!articles
+      <input
+        type="text"
+        placeholder="Search articles..."
+        value={searchQuery}
+        onChange={(e) => setSearchQuery(e.target.value)}
+      />
+      <br/>
+      {!filteredArticles.length
         ? "No articles"
-        : articles.map((a) => (
+        : filteredArticles.map((a) => (
+          <>
             <p key={a.id} onClick={() => setArticle(a)}>
               {a.title}
             </p>
-          ))}
-    </nav>
+            <Delete id={a.id}/>
+            </>
+          ))
+          }
+   </nav>
   )
 }

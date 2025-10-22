@@ -18,8 +18,14 @@ import {
   addDoc,
   orderBy,
   limit,
-  Timestamp
+  Timestamp,
+  doc,
+  deleteDoc
 } from "firebase/firestore"
+
+export async function deleteArticle(a){
+  await deleteDoc(doc(db, "Articles", a))
+}
 
 export async function createArticle({ title, body }) {
   const data = {title, body, date: Timestamp.now()}
