@@ -1,13 +1,12 @@
 import {deleteArticle, fetchArticles} from "../services/articleService"
-import setArticles from "./App"
 
-export default function Delete({id}){
-    function deleteAndUpdate(id){
+export default function Delete({id, setArticles}){
+    function deleteAndUpdate(id, setArticles){
         deleteArticle(id)
         .then(fetchArticles()
         .then(setArticles))
     }
     return(
-        <button onClick={()=> deleteAndUpdate(id)}>Delete</button>
+        <button onClick={()=> deleteAndUpdate(id, setArticles)}>Delete</button>
     )
 }
