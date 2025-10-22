@@ -11,7 +11,7 @@ import "./App.css"
 export default function App() {
   const [articles, setArticles] = useState([])
   const [article, setArticle] = useState(null)
-  const [writing, setWriting] = useState(null)
+  const [writing, setWriting] = useState(false)
   const user = useAuthentication()
 
   // This is a trivial app, so just fetch all the articles once, when
@@ -24,7 +24,7 @@ export default function App() {
       fetchArticles().then(setArticles)
 
     }
-  }, [])
+  }, [user])
 
   // Update the "database" *then* update the internal React state. These
   // two steps are definitely necessary.
@@ -44,7 +44,7 @@ export default function App() {
         {!user ? <SignIn/> : <SignOut/>}
       </header>
 
-      {!user ? "" : <Nav articles={articles} setArticle={setArticle} />}
+      {!user ? "" : <Nav articles={articles} setArticle={setArticle}/>}
       
       
       {!user ? ("") : 
