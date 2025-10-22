@@ -1,4 +1,4 @@
-import { deleteArticle } from "../services/articleService"
+import Delete from "./Delete"
 
 export default function Nav({ articles, setArticle }) {
 
@@ -11,7 +11,7 @@ export default function Nav({ articles, setArticle }) {
             <p key={a.id} onClick={() => setArticle(a)}>
               {a.title}
             </p>
-            <button onClick={() => deleteArticle(a.id)}>Delete</button>
+            <Delete id={a.id}/>
             </>
           ))
           }
