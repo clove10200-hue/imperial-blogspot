@@ -1,5 +1,7 @@
 import Delete from "./Delete"
-export default function Nav({ articles, setArticle, searchQuery, setSearchQuery }) {
+import Edit from "./Edit"
+
+export default function Nav({ articles, setArticle, searchQuery, setSearchQuery, setEditing}) {
   const filteredArticles = articles.filter(article => 
     article.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
     article.body.toLowerCase().includes(searchQuery.toLowerCase())
@@ -22,6 +24,7 @@ export default function Nav({ articles, setArticle, searchQuery, setSearchQuery 
               {a.title}
             </p>
             <Delete id={a.id}/>
+            <Edit article={a} setEditing={setEditing} setArticle={setArticle} />
             </>
           ))
           }

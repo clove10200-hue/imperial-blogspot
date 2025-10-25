@@ -2,9 +2,10 @@ import { useEffect, useState } from "react"
 import Nav from "./Nav"
 import Article from "./Article"
 import ArticleEntry from "./ArticleEntry"
+import EditArticle from "./EditArticle"
 import {SignIn, SignOut} from "./Auth"
 import { useAuthentication } from "../services/authService"
-import { fetchArticles, createArticle } from "../services/articleService"
+import { fetchArticles, createArticle, editArticle} from "../services/articleService"
 import "./App.css"
 
 
@@ -13,6 +14,7 @@ export default function App() {
   const [article, setArticle] = useState(null)
   const [writing, setWriting] = useState(false)
   const [searchQuery, setSearchQuery] = useState("")
+  const [editing, setEditing] = useState(false)
   const user = useAuthentication()
 
   // This is a trivial app, so just fetch all the articles once, when
@@ -37,6 +39,14 @@ export default function App() {
     })
   }
 
+  async function updateArticle(id, { title, body }) {
+    await editArticle(id, { title, body })
+    const updated = await fetchArticles()
+    setArticles(updated)
+    setEditing(false)
+    setArticle(null)
+  }
+
   return (
     <div className="App">
       <header>
@@ -45,12 +55,14 @@ export default function App() {
         {!user ? <SignIn/> : <SignOut/>}
       </header>
 
-      {!user ? "" : <Nav articles={articles} setArticle={setArticle} searchQuery={searchQuery} setSearchQuery={setSearchQuery} />}
+      {!user ? "" : <Nav articles={articles} setArticle={setArticle} searchQuery={searchQuery} setSearchQuery={setSearchQuery} setEditing={setEditing}/>}
       
       
       {!user ? ("") : 
       writing ? (
         <ArticleEntry addArticle={addArticle} />
+      ) : editing && article ? (
+        <EditArticle article={article} updateArticle={updateArticle} />
       ) : (
         <Article article={article} />
       )}
