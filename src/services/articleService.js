@@ -20,7 +20,8 @@ import {
   limit,
   Timestamp,
   doc,
-  deleteDoc
+  deleteDoc,
+  updateDoc
 } from "firebase/firestore"
 
 export async function deleteArticle(a){
@@ -31,6 +32,12 @@ export async function createArticle({ title, body }) {
   const data = {title, body, date: Timestamp.now()}
   const docRef = await addDoc(collection(db, "Articles"), data)
   return {id: docRef.id, ...data}
+}
+
+export async function editArticle(id, { title, body }) {
+  const data = {title, body, date: Timestamp.now()}
+  await updateDoc(doc(db, "Articles", id), data)
+  return {id, ...data}
 }
 
 export async function fetchArticles() {
