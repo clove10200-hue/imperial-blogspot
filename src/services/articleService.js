@@ -47,9 +47,19 @@ export async function editArticle(id, { title, body }) {
 
 export async function fetchArticles() {
   const snapshot = await getDocs(
-    query(collection(db, "Articles"), orderBy("date", "desc"), limit(20))
+    query(collection(db, "Articles"), orderBy("date", "desc"), limit(5))
   )
   return snapshot.docs.map((doc) => (
+    { id: doc.id,
+       ...doc.data(),
+      }
+    ))
+}
+
+export async function fetchNextArticles(currentPage){
+  const lastVisible = currentPage.docs[currentPage.docs.length-1]
+  const nextPage = query(collection(db, "Articles"), orderBy("date", "desc"), startAfter(lastVisible), limit(5))
+  return nextPage.docs.map((doc) => (
     { id: doc.id,
        ...doc.data(),
       }

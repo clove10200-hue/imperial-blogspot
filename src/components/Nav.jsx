@@ -1,7 +1,8 @@
 import Delete from "./Delete"
 import Edit from "./Edit"
+import NextPage from "./NextPage"
 
-export default function Nav({ articles, setArticle, searchQuery, setSearchQuery, setEditing}) {
+export default function Nav({ articles, setArticle, searchQuery, setSearchQuery, setEditing, deleteAndUpdate, nextPage}) {
   const filteredArticles = articles.filter(article => 
     article.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
     article.body.toLowerCase().includes(searchQuery.toLowerCase())
@@ -19,15 +20,19 @@ export default function Nav({ articles, setArticle, searchQuery, setSearchQuery,
       {!filteredArticles.length
         ? "No articles"
         : filteredArticles.map((a) => (
-          <>
+        <>
+          <div>
             <p key={a.id} onClick={() => setArticle(a)}>
               {a.title}
             </p>
-            <Delete id={a.id}/>
+            <Delete id={a.id} deleteAndUpdate={deleteAndUpdate}/>
             <Edit article={a} setEditing={setEditing} setArticle={setArticle} />
-            </>
+          </div>
+        </>
           ))
           }
+        <br/>
+        <NextPage currentPage={articles} nextPage={nextPage}/>
    </nav>
   )
 }

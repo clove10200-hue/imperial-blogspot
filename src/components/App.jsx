@@ -5,8 +5,9 @@ import ArticleEntry from "./ArticleEntry"
 import EditArticle from "./EditArticle"
 import {SignIn, SignOut} from "./Auth"
 import { useAuthentication } from "../services/authService"
-import { fetchArticles, createArticle, editArticle} from "../services/articleService"
+import { fetchArticles, createArticle, editArticle, deleteArticle, fetchNextArticles} from "../services/articleService"
 import "./App.css"
+
 
 
 export default function App() {
@@ -47,6 +48,18 @@ export default function App() {
     setArticle(null)
   }
 
+  async function deleteAndUpdate(id){
+    await deleteArticle(id)
+    const updated = await fetchArticles()
+    setArticles(updated)
+    setArticle(null)
+  }
+
+  async function nextPage(currentPage){
+    updated = await fetchNextArticles(currentPage)
+    setArticles(updated)
+  }
+
   return (
     <div className="App">
       <header>
@@ -55,7 +68,7 @@ export default function App() {
         {!user ? <SignIn/> : <SignOut/>}
       </header>
 
-      {!user ? "" : <Nav articles={articles} setArticle={setArticle} searchQuery={searchQuery} setSearchQuery={setSearchQuery} setEditing={setEditing}/>}
+      {!user ? "" : <Nav articles={articles} setArticle={setArticle} searchQuery={searchQuery} setSearchQuery={setSearchQuery} setEditing={setEditing} deleteAndUpdate={deleteAndUpdate} nextPage={nextPage}/>}
       
       
       {!user ? ("") : 
