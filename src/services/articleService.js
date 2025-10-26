@@ -24,6 +24,11 @@ import {
   updateDoc
 } from "firebase/firestore"
 
+export function timestampToDate(time){
+  const date = time.toDate()
+  return date
+}
+
 export async function deleteArticle(a){
   await deleteDoc(doc(db, "Articles", a))
 }

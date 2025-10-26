@@ -1,3 +1,5 @@
+import { timestampToDate } from "../services/articleService"
+
 export default function Article({ article }) {
   return (
     <article>
@@ -6,7 +8,7 @@ export default function Article({ article }) {
       ) : (
         <section>
           <h2>{article.title}</h2>
-          <p className="date">{`Posted: ${article.date}`}</p>
+          <p className="date">{`Posted: ${timestampToDate(article.date)}`}</p>
           <p className="body">{article.body}</p>
         </section>
       )}
