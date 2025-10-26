@@ -49,10 +49,14 @@ export default function App() {
   }
 
   async function deleteAndUpdate(id){
+    if  (confirm("Are you sure you want to delete this?")){
     await deleteArticle(id)
     const updated = await fetchArticles()
     setArticles(updated)
     setArticle(null)
+    } else {
+      return
+    }
   }
 
   async function nextPage(currentPage){
