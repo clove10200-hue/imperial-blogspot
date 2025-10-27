@@ -1,6 +1,5 @@
 import Delete from "./Delete"
 import Edit from "./Edit"
-import NextPage from "./NextPage"
 
 export default function Nav({
   articles,
