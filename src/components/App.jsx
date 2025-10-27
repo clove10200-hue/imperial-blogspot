@@ -63,7 +63,7 @@ export default function App() {
   return (
     <div className="App">
       <header>
-        Blog
+        Imperial Database
         {user && <button onClick={() => setWriting(true)}>New Article</button>}
         {!user ? <SignIn /> : <SignOut />}
       </header>
