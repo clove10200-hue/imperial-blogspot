@@ -1,5 +1,5 @@
-export default function NextPage(currentPage, nextPage){
+export default function NextPage(articles, toNextPage){
     return(
-        <button onClick={()=>nextPage(currentPage)}>Next Page</button>
+        <button onClick={()=>toNextPage(articles)}>Next Page</button>
     )
 }

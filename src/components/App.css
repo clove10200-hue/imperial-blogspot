@@ -1,6 +1,7 @@
+@import url('https://fonts.googleapis.com/css2?family=Bitcount+Grid+Single:wght@100..900&family=Space+Grotesk:wght@300..700&display=swap');
+
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
 }
 
 .App {
@@ -9,15 +10,22 @@ body {
   grid-template-columns: 250px auto;
   height: 100vh;
   overflow: scroll;
+  background-color: black;
+  color: #FFE81F;
+  outline: auto;
+  outline-style: solid;
+  outline-color: #FFE81F;
+  font-family: "Bitcount Grid Single", system-ui;
 }
 
 header {
   display: flex;
   justify-content: space-between;
-  background-color: black;
-  color: white;
   grid-column: 1 / span 2;
   padding: 10px 5px;
+  outline: auto;
+  outline-style: solid;
+  outline-color: #FFE81F;
 }
 
 form {
@@ -37,15 +45,31 @@ nav,
 article {
   height: 100%;
   padding: 10px;
+  outline: auto;
+  outline-color: #FFE81F;
+  outline-style: solid;
 }
 
 nav {
-  background-color: #dee9ff;
+  outline: auto;
+  outline-color: #FFE81F;
+  outline-style: solid;
 }
 
 nav p:hover {
   text-decoration: underline;
   cursor: pointer;
+}
+
+.inNav{
+  border: 1px solid #FFE81F;
+  box-shadow: 5px 5px;
+  transition: height;
+  transition-duration: 2s;
+}
+
+.inNav:hover{
+  height: 100px;
 }
 
 article .date {
@@ -54,6 +78,21 @@ article .date {
 
 article .body {
   white-space: break-spaces;
+}
+
+button {
+  background-color: black;
+  color: #FFE81F;
+  border: 1px solid #FFE81F;
+  font-family: "Bitcount Grid Single", system-ui;
+}
+
+input {
+  background-color: black;
+  color: #FFE81F;
+  border: 1px solid #FFE81F;
+  font-family: "Bitcount Grid Single", system-ui;
+  transition: width 2s;
 }
 
 .error {
