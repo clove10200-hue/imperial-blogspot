@@ -55,8 +55,15 @@ export default function App() {
     }
   }
 
-  async function toNextPage(currentPage) {
-    const updated = await fetchNextArticles(currentPage)
+  async function toNextPage() {
+    const updated = await fetchNextArticles()
+    if(updated != null){
+    setArticles(updated)
+    }
+  }
+
+  async function toFirstPage(){
+    const updated = await fetchArticles()
     setArticles(updated)
   }
 
@@ -79,6 +86,7 @@ export default function App() {
           setEditing={setEditing}
           deleteAndUpdate={deleteAndUpdate}
           toNextPage={toNextPage}
+          toFirstPage={toFirstPage}
         />
       )}
 

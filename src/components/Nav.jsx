@@ -10,6 +10,7 @@ export default function Nav({
   setEditing,
   deleteAndUpdate,
   toNextPage,
+  toFirstPage
 }) {
   const filteredArticles = articles.filter(
     (article) =>
@@ -44,7 +45,8 @@ export default function Nav({
             </>
           ))}
       <br />
-      <NextPage articles={articles} toNextPage={toNextPage} />
+      <button onClick={toNextPage}>Next Page</button>
+      <button onClick={toFirstPage}>First Page</button>
     </nav>
   )
 }

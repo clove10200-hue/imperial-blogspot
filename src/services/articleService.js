@@ -9,8 +9,11 @@ import {
   Timestamp,
   doc,
   deleteDoc,
-  updateDoc
+  updateDoc,
+  startAfter
 } from 'firebase/firestore'
+
+let currentPage = null
 
 export function timestampToDate (time) {
   const date = time.toDate()
@@ -52,6 +55,7 @@ export async function fetchArticles () {
     const snapshot = await getDocs(
       query(collection(db, 'Articles'), orderBy('date', 'desc'), limit(5))
     )
+    currentPage = null
     return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }))
   } catch (error) {
     console.error('Article fetch error:', error.message)
@@ -59,15 +63,26 @@ export async function fetchArticles () {
   }
 }
 
-export async function fetchNextArticles (currentPage) {
+export async function fetchNextArticles () {
   try {
+    if(currentPage === null){
+    const snapshot = await getDocs(
+      query(collection(db, 'Articles'), orderBy('date', 'desc'), limit(5))
+    )
+    currentPage = snapshot
+  }
     const lastVisible = currentPage.docs[currentPage.docs.length - 1]
-    const nextPage = query(
+    const nextPage = await getDocs(query(
       collection(db, 'Articles'),
       orderBy('date', 'desc'),
       startAfter(lastVisible),
       limit(5)
-    )
+    ))
+    currentPage = nextPage
+    console.log("page:", currentPage)
+    if(currentPage.docs.length === 0){
+      return
+    }
     return nextPage.docs.map(doc => ({ id: doc.id, ...doc.data() }))
   } catch (error) {
     console.error('Article fetch error:', error.message)
