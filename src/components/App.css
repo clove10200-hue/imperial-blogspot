@@ -69,6 +69,7 @@ nav p:hover {
   box-shadow: 5px 5px;
   transition: height;
   transition-duration: 2s;
+  display: grid;
 }
 
 .inNav:hover{
