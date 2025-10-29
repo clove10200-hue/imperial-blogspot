@@ -1,6 +1,6 @@
 This app is intended to emulate a holonet site run by the Galactic Empire, run by its Ministry of Information and publishing its own legitimate, entirely reasonable perspective on the ongoing conflict. 
 
-App link:
+App link: N/A for this project
 
 In compliance with Ministry of Information directives, the following features were included:
 1. In order to adequately propogate the ever-changing Imperial Truth, the site has an option for a user with write access on the Firebase to edit its title or body. This directly queries the Firestore and writes the new data to the document data there.

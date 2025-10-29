@@ -70,7 +70,7 @@ export default function App() {
   return (
     <div className="App">
       <header>
-        Imperial Database
+        HoloNewsNet Official Site
         {user && <button onClick={() => setWriting(true)}>New Article</button>}
         <img width="24" src="/src/assets/GNN.png"></img>
         <img width="24" src="/src/assets/HNN.png"></img>

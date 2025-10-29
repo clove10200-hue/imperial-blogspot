@@ -17,8 +17,8 @@ export default function Nav({
       article.body.toLowerCase().includes(searchQuery.toLowerCase())
   )
 
-  return (
-    <nav>
+  return(
+   <nav key={"dfdf"}>
       <input
         type="text"
         placeholder="Search articles..."
@@ -28,10 +28,9 @@ export default function Nav({
       <br />
       {!filteredArticles.length
         ? "No articles"
-        : filteredArticles.map((a) => (
-            <>
-              <div className="inNav">
-                <p key={a.id} onClick={() => setArticle(a)}>
+        : filteredArticles.map((a, i) => (
+              <div className="inNav" key={i}>
+                <p  onClick={() => setArticle(a)}>
                   {a.title}
                 </p>
                 <Delete id={a.id} deleteAndUpdate={deleteAndUpdate} />
@@ -41,7 +40,6 @@ export default function Nav({
                   setArticle={setArticle}
                 />
               </div>
-            </>
           ))}
       <br />
       <button onClick={toNextPage}>Next Page</button>
@@ -49,3 +47,4 @@ export default function Nav({
     </nav>
   )
 }
+
