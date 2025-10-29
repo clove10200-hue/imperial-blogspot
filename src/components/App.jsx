@@ -72,6 +72,10 @@ export default function App() {
       <header>
         Imperial Database
         {user && <button onClick={() => setWriting(true)}>New Article</button>}
+        <img width="24" src="/src/assets/GNN.png"></img>
+        <img width="24" src="/src/assets/HNN.png"></img>
+        <img width="24" src="/src/assets/IPC.png"></img>
+
         {!user ? <SignIn /> : <SignOut />}
       </header>
 
