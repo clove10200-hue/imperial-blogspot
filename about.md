@@ -17,3 +17,9 @@ In compliance with Ministry of Information guidelines regarding the construction
 5. A flex element in the header
 6. Transition effects for the nav elements that hold the article components
 7. Images to represent the various ministries and organizations with a stake in the site
+
+Credits:
+
+Star Wars are trademarks of Disney and Lucasfilm LTD. 
+
+*Declaration of a New Order* was written by Daniel Wallace and Pablo Hidalgo for the Star Wars Insider, Issue 84.
