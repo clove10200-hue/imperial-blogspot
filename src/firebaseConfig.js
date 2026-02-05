@@ -5,7 +5,7 @@ import { getFirestore } from "firebase/firestore";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyCdDOAL6fpp_zgfa77tDxc5K15abaMNKCY",
+  apiKey: "YOUR_KEY_HERE",
   authDomain: "fir-app-chris-aiden-leo.firebaseapp.com",
   projectId: "fir-app-chris-aiden-leo",
   storageBucket: "fir-app-chris-aiden-leo.firebasestorage.app",
